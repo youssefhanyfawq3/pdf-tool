@@ -1,0 +1,83 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pdf-tool"
+version = "1.0.0"
+description = "A professional CLI tool for PDF manipulation - split, merge, and compress PDFs"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "PDF Tool Team"}
+]
+keywords = ["pdf", "cli", "merge", "split", "compress", "tool"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business",
+    "Topic :: Utilities",
+]
+
+dependencies = [
+    "click>=8.0.0",
+    "pypdf>=5.0.0",
+    "pikepdf>=8.0.0",
+    "Pillow>=9.0.0",
+    "tqdm>=4.65.0",
+    "rich>=13.0.0",
+    "PyQt6>=6.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+]
+gui = ["PyQt6>=6.4.0"]
+
+[project.scripts]
+pdf-tool = "pdf_tool.cli:main"
+pdftool = "pdf_tool.cli:main"
+pdf-tool-gui = "pdf_tool.gui:launch_gui"
+
+[project.urls]
+Homepage = "https://github.com/yourname/pdf-tool"
+Documentation = "https://github.com/yourname/pdf-tool#readme"
+Repository = "https://github.com/yourname/pdf-tool"
+Issues = "https://github.com/yourname/pdf-tool/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pdf_tool"]
+
+[tool.black]
+line-length = 100
+target-version = ['py38']
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+addopts = "-v --tb=short"
